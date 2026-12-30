@@ -1,15 +1,14 @@
-# 🌳 baobab.faa.zone — The Eternal Root
+# baobab.faa.zone
 
-**Version**: vs111.111 | **Move**: 3 | **Status**: TRUNK LOCKED
+Public terminal for the Baobab Security Network.
 
-Guarded by 120 immortal lions. Roaring in code. Active forever.
+The live page is [public/index.html](public/index.html). It keeps the trunk figures from vs111.111 (7,102 live brands, 7,038 nodes, a 9-second pulse) and adds a working command terminal:
 
-## The Baobab Growth Model
-1. 🌱 **Seed** → Original 12-line OmniDrop (2024)
-2. 🌿 **Roots** → Legal structure, Adams & Adams, Atom-Level Compliance
-3. 🪵 **Trunk** → vs111.111 unbreakable core ← YOU ARE HERE
-4. 🌿 **Branches** → Red Bull, Walmart-Pepkor, global SaaS (2026-2029)
-5. 🍃 **Leaves** → 7,038 nodes daily
-6. 🍊 **Fruit** → Revenue, healing, self-replicating abundance
+- `help`, `status`, `sectors`, `vaultmesh`, `brands`, `treaty`, `signal`, `pulse`, `lattice`, `about`
+- `code <request>` drafts a component on the page. It does not call a remote model.
+- Tab completion and command history
+- `omnigrid` opens https://faa.zone
 
-**Gorilla × Giraffe × 120 Lions × Heyns Schoeman | Fruitful Holdings (Pty) Ltd**
+`GET /api/status` still returns the trunk pulse. The page reads it when the API is deployed beside the static file.
+
+Fruitful Holdings. Change the seed.
