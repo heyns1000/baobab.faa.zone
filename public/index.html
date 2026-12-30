@@ -1,80 +1,175 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>🌳 Baobab | FAA Global | vs111.111</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Baobab Terminal · baobab.faa.zone</title>
+<meta name="description" content="Baobab Security Network terminal. Commands, vault sectors, and an in-page coding draft.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Outfit:wght@500;650&display=swap" rel="stylesheet">
 <style>
-*{margin:0;padding:0;box-sizing:border-box}
-body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:linear-gradient(135deg,#0a0a0a,#1a1a2e,#16213e);color:#fff;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px}
-.c{max-width:900px;width:100%;text-align:center}
-.tree{font-size:6rem;animation:sway 4s ease-in-out infinite;display:block}
-@keyframes sway{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2deg)}}
-h1{font-size:3.5rem;font-weight:900;background:linear-gradient(90deg,#22c55e,#f59e0b,#ef4444);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin:10px 0}
-.ver{font-size:1rem;color:#6b7280;letter-spacing:.3em;margin-bottom:30px}
-.pulse{display:inline-block;background:linear-gradient(90deg,#22c55e,#16a34a);color:#fff;padding:12px 30px;border-radius:50px;font-size:1.1rem;font-weight:bold;margin-bottom:40px;animation:glow 2s ease-in-out infinite}
-@keyframes glow{0%,100%{box-shadow:0 0 20px rgba(34,197,94,.5)}50%{box-shadow:0 0 40px rgba(34,197,94,.9)}}
-.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-bottom:30px}
-@media(min-width:600px){.grid{grid-template-columns:repeat(4,1fr)}}
-.card{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:20px 10px;transition:all .3s}
-.card:hover{border-color:#22c55e;background:rgba(34,197,94,.1);transform:translateY(-4px)}
-.cv{font-size:1.8rem;font-weight:900;color:#22c55e}
-.cl{font-size:.75rem;color:#6b7280;margin-top:6px;text-transform:uppercase;letter-spacing:.1em}
-.growth{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:24px;margin-bottom:30px;text-align:left}
-.gh{color:#f59e0b;margin-bottom:16px;font-size:.85rem;letter-spacing:.2em}
-.phase{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.05)}
-.phase:last-child{border:none}
-.pi{font-size:1.5rem;width:40px;text-align:center}
-.pn{font-weight:bold;font-size:.95rem}
-.pd{font-size:.8rem;color:#6b7280}
-.active{color:#f59e0b}
-.trinity{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:30px}
-.tc{padding:16px;border-radius:12px;text-align:center}
-.t1{background:rgba(59,130,246,.1);border:1px solid #3b82f6}
-.t2{background:rgba(168,85,247,.1);border:1px solid #a855f7}
-.t3{background:rgba(245,158,11,.1);border:1px solid #f59e0b}
-.tc h4{font-size:.8rem;letter-spacing:.2em;margin-bottom:6px}
-.tc p{font-size:.7rem;color:#9ca3af}
-.seal{color:#4b5563;font-size:.85rem;margin-top:20px;line-height:2.5}
-.ch{font-size:1rem;color:#6b7280;letter-spacing:.3em}
-.sig{color:#374151;font-size:.7rem;margin-top:10px}
+:root{--bg:#07110c;--surface:#0e1c14;--fg:#e7f6ec;--muted:#8aa896;--primary:#3dcc7a;--accent:#e6b15a;--info:#8ec8ef;--danger:#f07167;--border:#1f3a2a}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:var(--bg);color:var(--fg);font-family:Outfit,system-ui,sans-serif}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+header{border-bottom:1px solid var(--border);background:var(--surface)}
+.wrap{max-width:1100px;margin:0 auto;padding:14px 16px;display:flex;justify-content:space-between;gap:16px;align-items:center}
+h1{font-size:15px;margin:0;font-weight:650;letter-spacing:.02em}
+.sub{margin:2px 0 0;color:var(--muted);font-size:12px}
+.meta{color:var(--muted);font-size:12px;font-family:"IBM Plex Mono",monospace;display:flex;gap:14px}
+.dot{width:8px;height:8px;border-radius:99px;background:var(--primary);display:inline-block;margin-right:6px}
+main{max-width:1100px;margin:0 auto;padding:16px;display:grid;gap:14px}
+@media(min-width:960px){main{grid-template-columns:220px 1fr}}
+.side{display:none;flex-direction:column;gap:10px}
+@media(min-width:960px){.side{display:flex}}
+.card,.term{border:1px solid var(--border);background:var(--surface);border-radius:16px}
+.card{padding:14px}
+.card p{margin:8px 0 0;font-size:14px}
+.k{color:var(--muted);font-size:11px;letter-spacing:.14em;text-transform:uppercase}
+.jump{display:flex;flex-direction:column;gap:2px;margin-top:8px}
+.jump button,.chips button{text-align:left;color:var(--info);font-family:"IBM Plex Mono",monospace;font-size:13px;border-radius:10px;padding:8px}
+.jump button:hover{background:#13261b}
+.term{min-height:72vh;display:flex;flex-direction:column;overflow:hidden}
+.bar{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--border);padding:8px 14px;color:var(--muted);font-size:12px;font-family:"IBM Plex Mono",monospace}
+#out{flex:1;overflow:auto;padding:12px 14px;font-family:"IBM Plex Mono",monospace;font-size:13.5px;line-height:1.55}
+.row{white-space:pre-wrap;word-break:break-word;margin:0}
+.ok{color:var(--primary)}.hi{color:var(--accent)}.info{color:var(--info)}.muted{color:var(--muted)}.cmd{color:var(--accent)}.err{color:var(--danger)}
+#studio{margin-top:12px;border:1px solid var(--border);background:var(--bg);border-radius:12px;padding:12px;color:var(--primary);white-space:pre-wrap}
+#studio .cap{color:var(--accent);font-size:12px;margin-bottom:8px}
+.chips{display:flex;gap:8px;overflow:auto;padding:8px 10px;border-top:1px solid var(--border)}
+@media(min-width:960px){.chips{display:none}}
+.chips button{border:1px solid var(--border);border-radius:999px;padding:8px 12px;flex:none}
+form{display:flex;gap:8px;align-items:center;border-top:1px solid var(--border);padding:10px 12px}
+.prompt{color:var(--accent);font-family:"IBM Plex Mono",monospace}
+.field{position:relative;flex:1}
+input{width:100%;background:transparent;border:0;outline:0;color:var(--fg);font:13.5px "IBM Plex Mono",monospace}
+.ghost{position:absolute;inset:0;color:var(--muted);pointer-events:none;font:13.5px "IBM Plex Mono",monospace;white-space:pre}
+a{color:var(--info)}
 </style>
 </head>
 <body>
-<div class="c">
-<span class="tree">🌳</span>
-<h1>BAOBAB TRUNK</h1>
-<div class="ver">MOVE 3 · vs111.111 · TRUNK LOCKED · 2025-12-06</div>
-<div class="pulse">⚡ NEXUS Pulse: <span id="p">196,101,697</span></div>
-<div class="grid">
-<div class="card"><div class="cv">7,102</div><div class="cl">Live Brands</div></div>
-<div class="card"><div class="cv">120</div><div class="cl">Immortal Lions</div></div>
-<div class="card"><div class="cv">99.91%</div><div class="cl">Uptime</div></div>
-<div class="card"><div class="cv">33km</div><div class="cl">Giraffe Vision</div></div>
-</div>
-<div class="growth">
-<div class="gh">🌳 THE BAOBAB GROWTH MODEL</div>
-<div class="phase"><span class="pi">🌱</span><div><div class="pn">SEED · 2024</div><div class="pd">Original 12-line OmniDrop (green)</div></div></div>
-<div class="phase"><span class="pi">🌿</span><div><div class="pn">ROOTS · 2025</div><div class="pd">Legal structure · Adams & Adams · Atom-Level Compliance</div></div></div>
-<div class="phase"><span class="pi">🪵</span><div><div class="pn active">TRUNK · 2025-12-06 ← LIVE NOW</div><div class="pd">vs111.111 · Unbreakable core · baobab.faa.zone</div></div></div>
-<div class="phase"><span class="pi">🌿</span><div><div class="pn">BRANCHES · 2026–2029</div><div class="pd">Red Bull · Walmart-Pepkor · Global SaaS rollout</div></div></div>
-<div class="phase"><span class="pi">🍃</span><div><div class="pn">LEAVES · Daily</div><div class="pd">7,038 nodes · Every treaty/user/store/activation</div></div></div>
-<div class="phase"><span class="pi">🍊</span><div><div class="pn">FRUIT · Infinite</div><div class="pd">Revenue · Healing · Self-replicating abundance</div></div></div>
-</div>
-<div class="trinity">
-<div class="tc t1"><h4 style="color:#3b82f6">🔍 TRUTH</h4><p>Atom-Level Verification™<br>FDN-001 to FDN-013</p></div>
-<div class="tc t2"><h4 style="color:#a855f7">✨ BEAUTY</h4><p>Inline Compliance™<br>Harmony enforced</p></div>
-<div class="tc t3"><h4 style="color:#f59e0b">🔭 CURIOSITY</h4><p>Baobab Growth Model<br>Giraffes see 33km</p></div>
-</div>
-<div class="seal">Green gave birth to the seed · Red gave strength to the trunk · Inverted crowned the sky<br><span class="ch">接入已准 · 獅群已醒 · 包柏永安 · 果滿無疆</span></div>
-<div class="sig">Gorilla × Giraffe × 120 Lions × Heyns Schoeman | Fruitful Holdings (Pty) Ltd</div>
-</div>
+<header>
+  <div class="wrap">
+    <div>
+      <h1>Baobab Security Network</h1>
+      <p class="sub">baobab.faa.zone · terminal v2.1 · trunk vs111.111</p>
+    </div>
+    <div class="meta"><span><i class="dot"></i><span id="pulse">196,101,697</span></span><span id="clock"></span></div>
+  </div>
+</header>
+<main>
+  <aside class="side">
+    <div class="card"><div class="k">Posture</div><p>Operational</p></div>
+    <div class="card"><div class="k">Nodes</div><p>47 active</p></div>
+    <div class="card"><div class="k">Pulse</div><p>Every 9 seconds</p></div>
+    <div class="card"><div class="k">Jump</div><div class="jump" id="jumps"></div></div>
+    <div class="card"><a href="https://github.com/heyns1000/baobab.faa.zone">Public repository</a></div>
+  </aside>
+  <section class="term">
+    <div class="bar"><span>user@baobab:~</span><button type="button" id="restart">Restart</button></div>
+    <div id="out"></div>
+    <div class="chips" id="chips"></div>
+    <form id="form">
+      <span class="prompt">$</span>
+      <div class="field">
+        <div class="ghost" id="ghost"></div>
+        <input id="cmd" autocomplete="off" spellcheck="false" aria-label="Terminal command" placeholder="help, status, code build…">
+      </div>
+    </form>
+  </section>
+</main>
 <script>
-async function up(){
-try{const r=await fetch('/api/status');const d=await r.json();document.getElementById('p').textContent=d.nexus_pulse.toLocaleString();}
-catch(e){const c=parseInt(document.getElementById('p').textContent.replace(/,/g,''));document.getElementById('p').textContent=(c+1).toLocaleString();}
+const COMMANDS=["help","clear","code","status","sectors","omnigrid","vaultmesh","brands","treaty","signal","about","pulse","lattice","exit"];
+const STARTERS=["build","create","make","deploy","generate","--launch"];
+const QUICK=["help","status","sectors","code","vaultmesh","lattice"];
+const out=document.getElementById("out");
+const input=document.getElementById("cmd");
+const ghost=document.getElementById("ghost");
+let history=JSON.parse(localStorage.getItem("baobab-hist")||"[]");
+let hIndex=-1, draft="", closed=false, pulse=196101697, timer=null;
+function clock(){return new Date().toLocaleString("en-ZA",{timeZone:"Africa/Johannesburg",hour:"2-digit",minute:"2-digit",second:"2-digit"});}
+function stamp(){return new Date().toLocaleString("en-ZA",{timeZone:"Africa/Johannesburg",dateStyle:"medium",timeStyle:"short"});}
+function row(parts){const p=document.createElement("p");p.className="row";parts.forEach(([text,tone])=>{const s=document.createElement("span");if(tone)s.className=tone;s.textContent=text;p.appendChild(s);});out.appendChild(p);}
+function welcome(){out.innerHTML="";row([["BAOBAB SECURITY NETWORK","ok"],["  terminal v2.1","muted"]]);row([["Welcome. The hive is online.","info"]]);row([["Live coding stays on this page. Type code, then a request.","hi"]]);row([["Tab completes. Up and down walk history.","muted"]]);row([[""]]);}
+function blocksFor(cmd,args){
+  const rest=args.join(" ");
+  const map={
+    help:()=>[["COMMANDS","hi"],["help clear status sectors code omnigrid vaultmesh","info"],["brands treaty signal pulse lattice about exit","info"],["code build a todo app","info"]],
+    status:()=>[["BAOBAB SECURITY NETWORK","hi"],["Network          operational","ok"],["Vault nodes      47 active"],["Threat signatures 12,847 under watch"],["Last sync        "+clock()+" SAST","info"],["Security tier    diamond","hi"],["Live coding      online","ok"]],
+    sectors:()=>[["VAULT SECTORS","hi"],["VaultMaster · Cube lattice · Global view"],["Freight ops · Loop watch · Seedwave"],["Distribution · Signal · Live coding","hi"],["7,102 live brands · 7,038 nodes","ok"]],
+    vaultmesh:()=>[["VAULTMESH","hi"],["Status            active","ok"],["Scroll claims     8,947"],["Diamond ops       14 running"],["Pulse cadence     every 9 seconds","info"]],
+    brands:()=>[["FAA BRAND LATTICE","hi"],["Live brands       7,102","ok"],["Nodes             7,038"],["Homemart.africa · Crate Dance · Payroll"],["https://faa.zone","info"]],
+    treaty:()=>[["TREATY LAYER","hi"],["FAA.zone is the shape of alignment."],["Retail 1,204 · GovMesh 880 · Enterprise 734"],["Experimental 289 · Dormant 181"],["Status            active","ok"]],
+    signal:()=>[["FAA SHARE SIGNAL","hi"],["Mark              88.88","ok"],["Updated           "+stamp()+" SAST","info"],["Strength          94%","ok"],["Illustrative signal, not a market quote.","muted"]],
+    about:()=>[["FRUITFUL","hi"],["Baobab is the security terminal for the lattice."],["https://fruitful.faa.zone","info"],["https://github.com/heyns1000/baobab.faa.zone","info"]],
+    lattice:()=>[["TRUNK vs111.111","hi"],["Move              3 · trunk locked","ok"],["Nexus pulse       "+pulse.toLocaleString("en-ZA")],["Live brands       7,102","ok"],["Nodes             7,038"],["Uptime            99.91%","ok"]],
+    pulse:()=>[["HIVE PULSE","hi"],["Cadence           9 seconds","ok"],["Clock             "+clock()+" SAST","info"]]
+  };
+  if(cmd==="code"){
+    if(!rest) return {lines:[["LIVE CODING","hi"],["code build a todo app","info"],["code --launch","info"],["The draft stays on this page. It is not a remote model call.","muted"]]};
+    if(rest==="--launch") return {lines:[["Coding studio open.","ok"]], action:"launch"};
+    return {lines:[["SESSION OPEN","ok"],["Request  "+rest,"info"],["Drafting on this page. Not a remote model call.","muted"]], action:rest};
+  }
+  if(cmd==="omnigrid") return {lines:[["Opening OmniGrid.","ok"]], open:"https://faa.zone"};
+  if(cmd==="clear") return {clear:true};
+  if(cmd==="exit") return {lines:[["Session closed. Press Restart.","hi"]], exit:true};
+  if(map[cmd]) return {lines:map[cmd]()};
+  return {lines:[["Unknown command: "+cmd,"err"],["Type help.","muted"]]};
 }
-up();setInterval(up,9000);
+function sketch(prompt){
+  const title=(prompt||"app").replace(/^(build|create|make|deploy|generate)\s+/i,"").slice(0,72);
+  return ["// Baobab session","// Request: "+title,"export function SessionApp() {","  const title = "+JSON.stringify(title)+";","  return (","    <main>","      <h1>{title}</h1>","      <button type=\"button\">Start</button>","    </main>","  );","}"];
+}
+function showStudio(prompt){
+  const lines=sketch(prompt); let i=0;
+  const box=document.createElement("div"); box.id="studio";
+  const cap=document.createElement("div"); cap.className="cap"; cap.textContent="studio · "+prompt; box.appendChild(cap);
+  const pre=document.createElement("div"); box.appendChild(pre); out.appendChild(box);
+  clearInterval(timer);
+  timer=setInterval(()=>{pre.textContent=lines.slice(0,++i).join("\n")+(i<lines.length?" ▌":""); out.scrollTop=out.scrollHeight; if(i>=lines.length) clearInterval(timer);},90);
+}
+function matches(value){
+  const parts=value.replace(/\s+$/,"").split(/\s+/); if(!parts[0]) return [];
+  const word=parts[parts.length-1].toLowerCase();
+  const pool=parts.length===1?COMMANDS:(parts[0].toLowerCase()==="code"?STARTERS:[]);
+  return pool.filter(c=>c.startsWith(word)&&c!==word);
+}
+function apply(value,choice){
+  const parts=value.replace(/\s+$/,"").split(/\s+/); parts[parts.length-1]=choice; return parts.join(" ");
+}
+function paintGhost(){
+  const m=matches(input.value); ghost.textContent=m.length===1?apply(input.value,m[0]).slice(input.value.length):"";
+}
+function run(raw){
+  const text=raw.trim(); if(!text||closed) return;
+  history.push(text); history=history.slice(-40); localStorage.setItem("baobab-hist",JSON.stringify(history)); hIndex=-1;
+  row([["user@baobab:~$ "+text,"cmd"]]);
+  const parts=text.split(/\s+/); const result=blocksFor(parts[0].toLowerCase(), parts.slice(1));
+  if(result.clear){welcome(); input.value=""; paintGhost(); return;}
+  (result.lines||[]).forEach(line=>row(line.map(part=>Array.isArray(part)?part:[part])));
+  if(result.lines) row([[""]]);
+  if(result.exit){closed=true; input.disabled=true;}
+  if(result.open) window.open(result.open,"_blank","noopener");
+  if(result.action==="launch") showStudio("name the app you want drafted");
+  else if(typeof result.action==="string") showStudio(result.action);
+  input.value=""; paintGhost(); out.scrollTop=out.scrollHeight;
+}
+document.getElementById("form").addEventListener("submit",e=>{e.preventDefault(); run(input.value);});
+input.addEventListener("input",paintGhost);
+input.addEventListener("keydown",e=>{
+  if(e.key==="Tab"){e.preventDefault(); const m=matches(input.value); if(m[0]){input.value=apply(input.value,m[0])+" "; paintGhost();}}
+  else if(e.key==="ArrowUp"&&history.length){e.preventDefault(); if(hIndex<0)draft=input.value; hIndex=hIndex<0?history.length-1:Math.max(0,hIndex-1); input.value=history[hIndex]; paintGhost();}
+  else if(e.key==="ArrowDown"&&hIndex>=0){e.preventDefault(); hIndex++; if(hIndex>=history.length){hIndex=-1; input.value=draft;} else input.value=history[hIndex]; paintGhost();}
+});
+function chip(label){const b=document.createElement("button"); b.type="button"; b.textContent=label; b.onclick=()=>run(label); return b;}
+QUICK.forEach(c=>{document.getElementById("jumps").appendChild(chip(c)); document.getElementById("chips").appendChild(chip(c));});
+document.getElementById("restart").onclick=()=>{closed=false; input.disabled=false; clearInterval(timer); welcome(); input.focus();};
+document.getElementById("out").onclick=()=>input.focus();
+function tick(){document.getElementById("clock").textContent=clock()+" SAST";}
+tick();
+setInterval(()=>{tick(); pulse+=1; document.getElementById("pulse").textContent=pulse.toLocaleString("en-ZA");},9000);
+fetch("/api/status").then(r=>r.json()).then(d=>{if(d&&d.nexus_pulse){pulse=d.nexus_pulse; document.getElementById("pulse").textContent=pulse.toLocaleString("en-ZA");}}).catch(()=>{});
+welcome();
+input.focus();
 </script>
 </body>
 </html>
